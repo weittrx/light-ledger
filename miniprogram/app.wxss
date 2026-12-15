@@ -1,0 +1,283 @@
+page,
+view,
+text,
+input,
+textarea,
+button,
+scroll-view {
+  box-sizing: border-box;
+}
+
+page {
+  min-height: 100%;
+  background: #F6F7F2;
+  color: #1F2A2E;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+  background: transparent;
+  border-radius: 0;
+}
+
+button::after {
+  border: none;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28rpx 28rpx 56rpx;
+  background: #F6F7F2;
+}
+
+.page-with-fab {
+  padding-bottom: 180rpx;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  box-shadow: 0 12rpx 36rpx rgba(35, 55, 51, 0.06);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 34rpx 4rpx 18rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F2A2E;
+}
+
+.section-link {
+  color: #2F6B5F;
+  font-size: 25rpx;
+  padding: 8rpx 0 8rpx 20rpx;
+}
+
+.muted {
+  color: #7D898B;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  padding: 0 34rpx;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.btn-primary {
+  color: #FFFFFF;
+  background: #2F6B5F;
+  box-shadow: 0 12rpx 24rpx rgba(47, 107, 95, 0.22);
+}
+
+.btn-primary[disabled] {
+  color: rgba(255, 255, 255, 0.75);
+  background: #7DA399;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  color: #2F6B5F;
+  background: #E9F4F0;
+}
+
+.btn-ghost {
+  color: #536367;
+  background: #EEF1EF;
+}
+
+.btn-danger {
+  color: #B94B3E;
+  background: #FBECE9;
+}
+
+.btn-small {
+  height: 68rpx;
+  padding: 0 26rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.field {
+  margin-bottom: 28rpx;
+}
+
+.field-label {
+  display: block;
+  margin: 0 4rpx 12rpx;
+  color: #415155;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 26rpx;
+  color: #1F2A2E;
+  background: #F4F6F3;
+  border: 2rpx solid transparent;
+  border-radius: 22rpx;
+  font-size: 30rpx;
+}
+
+.input-focus {
+  border-color: #8BB5AA;
+  background: #FFFFFF;
+}
+
+.segmented {
+  display: flex;
+  padding: 8rpx;
+  background: #EEF1EE;
+  border-radius: 22rpx;
+}
+
+.seg-item {
+  flex: 1;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6F7C7F;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.seg-item.active {
+  color: #1F2A2E;
+  background: #FFFFFF;
+  box-shadow: 0 4rpx 14rpx rgba(35, 55, 51, 0.08);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 58rpx;
+  padding: 0 24rpx;
+  margin-right: 14rpx;
+  color: #677477;
+  background: #F0F2EF;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+  white-space: nowrap;
+}
+
+.chip.active {
+  color: #FFFFFF;
+  background: #2F6B5F;
+  font-weight: 600;
+}
+
+.state-card {
+  padding: 78rpx 38rpx;
+  text-align: center;
+}
+
+.state-icon {
+  width: 92rpx;
+  height: 92rpx;
+  margin: 0 auto 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2F6B5F;
+  background: #E9F4F0;
+  border-radius: 30rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.state-title {
+  display: block;
+  margin-bottom: 10rpx;
+  color: #263438;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.state-text {
+  display: block;
+  margin-bottom: 28rpx;
+  color: #7D898B;
+  font-size: 25rpx;
+}
+
+.form-error {
+  margin: 0 0 24rpx;
+  padding: 20rpx 24rpx;
+  color: #B94B3E;
+  background: #FBECE9;
+  border-radius: 18rpx;
+  font-size: 25rpx;
+}
+
+.loading-card {
+  padding: 60rpx 30rpx;
+  text-align: center;
+  color: #7D898B;
+  font-size: 26rpx;
+}
+
+.spinner {
+  width: 42rpx;
+  height: 42rpx;
+  margin: 0 auto 18rpx;
+  border: 5rpx solid #DDE8E4;
+  border-top-color: #2F6B5F;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fab {
+  position: fixed;
+  right: 34rpx;
+  bottom: 48rpx;
+  z-index: 20;
+  width: 112rpx;
+  height: 112rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  background: #2F6B5F;
+  border-radius: 50%;
+  box-shadow: 0 16rpx 34rpx rgba(47, 107, 95, 0.3);
+  font-size: 54rpx;
+  font-weight: 300;
+}
+
+.safe-bottom {
+  height: 24rpx;
+}
+
