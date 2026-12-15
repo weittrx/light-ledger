@@ -1,0 +1,81 @@
+<view class="login-page">
+  <view class="brand">
+    <view class="brand-mark">
+      <text class="brand-mark-text">账</text>
+    </view>
+    <text class="brand-name">轻记账</text>
+    <text class="brand-slogan">把每一笔，记成看得见的生活</text>
+  </view>
+
+  <view class="login-card card">
+    <view class="mode-tabs">
+      <view
+        class="mode-tab {{mode === 'login' ? 'active' : ''}}"
+        data-mode="login"
+        bindtap="switchMode"
+      >登录</view>
+      <view
+        class="mode-tab {{mode === 'register' ? 'active' : ''}}"
+        data-mode="register"
+        bindtap="switchMode"
+      >注册</view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">用户名</text>
+      <input
+        class="input"
+        value="{{username}}"
+        maxlength="20"
+        placeholder="3-20位字母、数字或下划线"
+        placeholder-class="input-placeholder"
+        bindinput="onUsernameInput"
+        confirm-type="next"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">密码</text>
+      <input
+        class="input"
+        value="{{password}}"
+        password="{{true}}"
+        maxlength="32"
+        placeholder="请输入 6-32 位密码"
+        placeholder-class="input-placeholder"
+        bindinput="onPasswordInput"
+        bindconfirm="submit"
+        confirm-type="{{mode === 'login' ? 'done' : 'next'}}"
+      />
+    </view>
+
+    <view class="field" wx:if="{{mode === 'register'}}">
+      <text class="field-label">确认密码</text>
+      <input
+        class="input"
+        value="{{confirmPassword}}"
+        password="{{true}}"
+        maxlength="32"
+        placeholder="请再次输入密码"
+        placeholder-class="input-placeholder"
+        bindinput="onConfirmInput"
+        bindconfirm="submit"
+        confirm-type="done"
+      />
+    </view>
+
+    <view class="form-error" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+
+    <button
+      class="btn btn-primary btn-block"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="submit"
+    >{{mode === 'login' ? '登录' : '注册并登录'}}</button>
+
+    <text class="login-tip">首次使用请先注册。所有金额均以“分”为单位安全保存。</text>
+  </view>
+
+  <text class="login-foot">个人日常收支记录工具</text>
+</view>
+

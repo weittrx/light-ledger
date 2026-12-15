@@ -1,0 +1,66 @@
+<view class="page detail-page">
+  <view class="card loading-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text>正在读取明细...</text>
+  </view>
+
+  <view class="card state-card" wx:elif="{{errorMessage}}">
+    <view class="state-icon">!</view>
+    <text class="state-title">无法查看这条记录</text>
+    <text class="state-text">{{errorMessage}}</text>
+    <view class="state-actions">
+      <button class="btn btn-secondary btn-small" bindtap="retry">重试</button>
+      <button class="btn btn-ghost btn-small" bindtap="goBack">返回</button>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="detail-hero {{transaction.isIncome ? 'hero-income' : 'hero-expense'}}">
+      <view
+        class="detail-hero-icon"
+        style="color: {{transaction.meta.color}}; background: {{transaction.meta.soft}};"
+      >{{transaction.meta.icon}}</view>
+      <text class="detail-category">{{transaction.category}}</text>
+      <text class="detail-amount">{{transaction.signText}}¥{{transaction.amountText}}</text>
+      <view class="detail-hero-tags">
+        <text class="detail-tag">{{transaction.typeLabel}}</text>
+        <text class="detail-tag">{{transaction.occurred_on}}</text>
+      </view>
+    </view>
+
+    <view class="info-card card">
+      <view class="info-row">
+        <text class="info-label">收支类型</text>
+        <text class="info-value">{{transaction.typeLabel}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">分类</text>
+        <text class="info-value">{{transaction.category}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">发生日期</text>
+        <text class="info-value">{{transaction.occurred_on}}</text>
+      </view>
+      <view class="info-row info-row-note">
+        <text class="info-label">备注</text>
+        <text class="info-note">{{transaction.noteText}}</text>
+      </view>
+    </view>
+
+    <view class="meta-card card">
+      <text class="meta-line">记录时间：{{transaction.createdText}}</text>
+      <text class="meta-line">最后修改：{{transaction.updatedText}}</text>
+    </view>
+
+    <view class="action-row">
+      <button class="btn btn-secondary action-button" bindtap="goEdit">编辑记录</button>
+      <button
+        class="btn btn-danger action-button"
+        loading="{{deleting}}"
+        disabled="{{deleting}}"
+        bindtap="deleteRecord"
+      >删除记录</button>
+    </view>
+  </block>
+</view>
+

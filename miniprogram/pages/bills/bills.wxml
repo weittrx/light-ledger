@@ -1,0 +1,127 @@
+<view class="page page-with-fab bills-page">
+  <view class="filter-card card">
+    <view class="segmented period-tabs">
+      <view
+        class="seg-item {{period === 'week' ? 'active' : ''}}"
+        data-period="week"
+        bindtap="onPeriodTap"
+      >周视图</view>
+      <view
+        class="seg-item {{period === 'month' ? 'active' : ''}}"
+        data-period="month"
+        bindtap="onPeriodTap"
+      >月视图</view>
+    </view>
+
+    <view class="date-nav">
+      <view class="date-arrow" data-delta="-1" bindtap="shiftPeriod">‹</view>
+      <picker mode="date" value="{{anchor}}" bindchange="onDateChange">
+        <view class="date-picker-label">
+          <text>{{periodLabel}}</text>
+          <text class="date-caret">⌄</text>
+        </view>
+      </picker>
+      <view class="date-arrow" data-delta="1" bindtap="shiftPeriod">›</view>
+    </view>
+
+    <text class="filter-label">收支类型</text>
+    <view class="type-chip-row">
+      <view
+        class="chip {{activeType === item.value ? 'active' : ''}}"
+        wx:for="{{typeFilters}}"
+        wx:key="value"
+        data-type="{{item.value}}"
+        bindtap="onTypeTap"
+      >{{item.label}}</view>
+    </view>
+
+    <text class="filter-label">分类筛选</text>
+    <scroll-view class="chip-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="category-chip-row">
+        <view
+          class="category-chip {{activeCategory === item.name ? 'active' : ''}}"
+          wx:for="{{categoryOptions}}"
+          wx:key="name"
+          data-name="{{item.name}}"
+          bindtap="onCategoryTap"
+        >
+          <text
+            class="category-chip-dot"
+            style="color: {{item.color}}; background: {{item.soft}};"
+          >{{item.icon}}</text>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="summary-strip card">
+    <view class="summary-cell">
+      <text class="summary-label">收入</text>
+      <text class="summary-value income-text">{{incomeText}}</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-cell">
+      <text class="summary-label">支出</text>
+      <text class="summary-value expense-text">{{expenseText}}</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-cell">
+      <text class="summary-label">结余</text>
+      <text class="summary-value">{{balanceText}}</text>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">流水明细</text>
+    <text class="count-text">共 {{totalCount}} 笔</text>
+  </view>
+
+  <view class="card loading-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text>正在读取账单...</text>
+  </view>
+
+  <view class="card state-card" wx:elif="{{errorMessage}}">
+    <view class="state-icon">!</view>
+    <text class="state-title">账单加载失败</text>
+    <text class="state-text">{{errorMessage}}</text>
+    <button class="btn btn-secondary btn-small inline-btn" bindtap="retry">重新加载</button>
+  </view>
+
+  <view class="card list-card" wx:elif="{{items.length}}">
+    <view
+      class="bill-row {{index < items.length - 1 ? 'bill-row-border' : ''}}"
+      wx:for="{{items}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <view
+        class="bill-icon"
+        style="color: {{item.meta.color}}; background: {{item.meta.soft}};"
+      >{{item.meta.icon}}</view>
+      <view class="bill-main">
+        <view class="bill-title-line">
+          <text class="bill-title">{{item.category}}</text>
+          <text class="bill-type">{{item.typeLabel}}</text>
+        </view>
+        <text class="bill-note">{{item.noteText}}</text>
+      </view>
+      <view class="bill-side">
+        <text class="bill-amount {{item.isIncome ? 'income-text' : 'expense-text'}}">{{item.signText}}¥{{item.amountText}}</text>
+        <text class="bill-date">{{item.dateText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card state-card" wx:else>
+    <view class="state-icon">记</view>
+    <text class="state-title">这个周期还没有记录</text>
+    <text class="state-text">换个筛选条件，或者记下第一笔收支。</text>
+    <button class="btn btn-primary btn-small inline-btn" bindtap="goAdd">记一笔</button>
+  </view>
+
+  <view class="fab" bindtap="goAdd">＋</view>
+</view>
+

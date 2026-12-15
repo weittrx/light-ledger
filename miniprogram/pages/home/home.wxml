@@ -1,0 +1,145 @@
+<view class="page home-page">
+  <view
+    class="inline-error"
+    wx:if="{{errorMessage && dashboard}}"
+    bindtap="retry"
+  >{{errorMessage}}，点击重试</view>
+
+  <view class="card loading-card" wx:if="{{loading && !dashboard}}">
+    <view class="spinner"></view>
+    <text>正在整理本月账目...</text>
+  </view>
+
+  <view class="card state-card" wx:elif="{{errorMessage && !dashboard}}">
+    <view class="state-icon">!</view>
+    <text class="state-title">暂时无法加载</text>
+    <text class="state-text">{{errorMessage}}</text>
+    <button class="btn btn-secondary btn-small retry-inline" bindtap="retry">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="hero-card">
+      <view class="hero-orbit hero-orbit-one"></view>
+      <view class="hero-orbit hero-orbit-two"></view>
+      <view class="hero-top">
+        <text class="hero-month">{{monthLabel}}</text>
+        <view class="hero-balance {{balanceNegative ? 'negative' : ''}}">结余 {{balanceText}}</view>
+      </view>
+      <text class="hero-label">本月支出</text>
+      <text class="hero-expense">{{expenseText}}</text>
+      <view class="hero-bottom">
+        <view class="hero-metric">
+          <text class="hero-metric-label">本月收入</text>
+          <text class="hero-metric-value">{{incomeText}}</text>
+        </view>
+        <view class="hero-divider"></view>
+        <view class="hero-metric">
+          <text class="hero-metric-label">收支结余</text>
+          <text class="hero-metric-value">{{balanceText}}</text>
+        </view>
+        <button class="hero-add" bindtap="goAdd">＋ 记一笔</button>
+      </view>
+    </view>
+
+    <view class="plan-grid">
+      <view class="plan-card card" bindtap="goSettings">
+        <view class="plan-head">
+          <view class="plan-title-wrap">
+            <view class="plan-dot goal-dot"></view>
+            <text class="plan-title">存钱目标</text>
+          </view>
+          <text class="plan-status">{{goal.statusLabel}}</text>
+        </view>
+        <block wx:if="{{goal.status !== 'unset'}}">
+          <text class="plan-main">{{goal.savedText}}</text>
+          <text class="plan-sub">目标 {{goal.targetText}} · {{goal.progress_percent}}%</text>
+          <view class="progress-track">
+            <view class="progress-fill goal-fill" style="{{goal.barStyle}}"></view>
+          </view>
+        </block>
+        <block wx:else>
+          <text class="plan-empty">给这个月定一个小目标</text>
+          <text class="plan-link">去设置 ›</text>
+        </block>
+      </view>
+
+      <view class="plan-card card" bindtap="goSettings">
+        <view class="plan-head">
+          <view class="plan-title-wrap">
+            <view class="plan-dot limit-dot"></view>
+            <text class="plan-title">消费红线</text>
+          </view>
+          <text class="plan-status {{limit.toneClass}}-text">{{limit.statusLabel}}</text>
+        </view>
+        <block wx:if="{{limit.status !== 'unset'}}">
+          <text class="plan-main">{{limit.spentText}}</text>
+          <text class="plan-sub">上限 {{limit.limitText}} · {{limit.remainingText}}</text>
+          <view class="progress-track">
+            <view class="progress-fill {{limit.toneClass}}" style="{{limit.barStyle}}"></view>
+          </view>
+        </block>
+        <block wx:else>
+          <text class="plan-empty">为冲动消费设一道提醒</text>
+          <text class="plan-link">去设置 ›</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="quick-card card">
+      <view class="quick-item" bindtap="goAdd">
+        <view class="quick-icon quick-add">＋</view>
+        <view>
+          <text class="quick-title">记一笔</text>
+          <text class="quick-desc">记录今天的收支</text>
+        </view>
+      </view>
+      <view class="quick-line"></view>
+      <view class="quick-item" bindtap="goStats">
+        <view class="quick-icon quick-chart">图</view>
+        <view>
+          <text class="quick-title">看统计</text>
+          <text class="quick-desc">周度与月度趋势</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">最近记录</text>
+      <text class="section-link" bindtap="goBills">查看全部 ›</text>
+    </view>
+
+    <view class="card recent-card" wx:if="{{recent.length}}">
+      <view
+        class="tx-row {{index < recent.length - 1 ? 'tx-row-border' : ''}}"
+        wx:for="{{recent}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goDetail"
+      >
+        <view
+          class="tx-icon"
+          style="color: {{item.meta.color}}; background: {{item.meta.soft}};"
+        >{{item.meta.icon}}</view>
+        <view class="tx-main">
+          <view class="tx-title-line">
+            <text class="tx-title">{{item.category}}</text>
+            <text class="tx-type">{{item.typeLabel}}</text>
+          </view>
+          <text class="tx-note">{{item.noteText}}</text>
+        </view>
+        <view class="tx-side">
+          <text class="tx-amount {{item.isIncome ? 'income-text' : 'expense-text'}}">{{item.signText}}¥{{item.amountText}}</text>
+          <text class="tx-date">{{item.dateText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card state-card recent-empty" wx:else>
+      <view class="state-icon">记</view>
+      <text class="state-title">还没有记账记录</text>
+      <text class="state-text">从第一笔开始，让收支变化清晰可见。</text>
+      <button class="btn btn-primary btn-small retry-inline" bindtap="goAdd">记下第一笔</button>
+    </view>
+  </block>
+</view>
+

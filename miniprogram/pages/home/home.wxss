@@ -1,0 +1,419 @@
+.home-page {
+  padding-top: 22rpx;
+}
+
+.inline-error {
+  margin-bottom: 20rpx;
+  padding: 18rpx 24rpx;
+  color: #A54A3E;
+  background: #FBECE9;
+  border-radius: 18rpx;
+  font-size: 25rpx;
+  text-align: center;
+}
+
+.retry-inline {
+  display: inline-flex;
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 34rpx 34rpx 30rpx;
+  color: #FFFFFF;
+  background: linear-gradient(145deg, #285E54 0%, #347467 58%, #427F70 100%);
+  border-radius: 34rpx;
+  box-shadow: 0 24rpx 48rpx rgba(39, 91, 80, 0.25);
+}
+
+.hero-orbit {
+  position: absolute;
+  border: 2rpx solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+}
+
+.hero-orbit-one {
+  top: -120rpx;
+  right: -80rpx;
+  width: 340rpx;
+  height: 340rpx;
+}
+
+.hero-orbit-two {
+  top: -40rpx;
+  right: 10rpx;
+  width: 190rpx;
+  height: 190rpx;
+}
+
+.hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 34rpx;
+}
+
+.hero-month {
+  font-size: 26rpx;
+  font-weight: 600;
+  opacity: 0.86;
+}
+
+.hero-balance {
+  padding: 8rpx 18rpx;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999rpx;
+  font-size: 23rpx;
+}
+
+.hero-balance.negative {
+  color: #FFE1D8;
+  background: rgba(221, 97, 74, 0.26);
+}
+
+.hero-label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 25rpx;
+}
+
+.hero-expense {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 4rpx;
+  font-size: 68rpx;
+  font-weight: 800;
+  letter-spacing: -2rpx;
+  line-height: 1.25;
+}
+
+.hero-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  margin-top: 38rpx;
+}
+
+.hero-metric {
+  display: flex;
+  flex-direction: column;
+  min-width: 150rpx;
+}
+
+.hero-metric-label {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 22rpx;
+}
+
+.hero-metric-value {
+  margin-top: 4rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.hero-divider {
+  width: 2rpx;
+  height: 52rpx;
+  margin: 0 24rpx;
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.hero-add {
+  min-width: 170rpx;
+  height: 72rpx;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #244D46;
+  background: #FFFFFF;
+  border-radius: 22rpx;
+  font-size: 27rpx;
+  font-weight: 700;
+  box-shadow: 0 10rpx 22rpx rgba(20, 55, 48, 0.18);
+}
+
+.plan-grid {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.plan-card {
+  flex: 1;
+  min-width: 0;
+  padding: 26rpx 24rpx 24rpx;
+}
+
+.plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.plan-title-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.plan-dot {
+  width: 14rpx;
+  height: 14rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+}
+
+.goal-dot {
+  background: #2F8067;
+}
+
+.limit-dot {
+  background: #E56D4C;
+}
+
+.plan-title {
+  color: #46565A;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.plan-status {
+  color: #899496;
+  font-size: 21rpx;
+}
+
+.plan-main {
+  display: block;
+  overflow: hidden;
+  color: #1F2A2E;
+  font-size: 35rpx;
+  font-weight: 800;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-sub {
+  display: block;
+  height: 68rpx;
+  margin-top: 8rpx;
+  overflow: hidden;
+  color: #8A9496;
+  font-size: 21rpx;
+  line-height: 1.55;
+}
+
+.progress-track {
+  height: 12rpx;
+  margin-top: 16rpx;
+  overflow: hidden;
+  background: #EDF1EE;
+  border-radius: 999rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: 999rpx;
+  transition: width 0.25s ease;
+}
+
+.goal-fill,
+.limit-normal {
+  background: #3B8A72;
+}
+
+.limit-warning {
+  background: #DDA23B;
+}
+
+.limit-danger {
+  background: #D95E4B;
+}
+
+.limit-normal-text {
+  color: #3B8A72;
+}
+
+.limit-warning-text {
+  color: #BB8324;
+}
+
+.limit-danger-text {
+  color: #C95643;
+}
+
+.plan-empty {
+  display: block;
+  height: 68rpx;
+  color: #7E8A8C;
+  font-size: 24rpx;
+}
+
+.plan-link {
+  display: block;
+  margin-top: 16rpx;
+  color: #2F6B5F;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.quick-card {
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+  padding: 24rpx 28rpx;
+}
+
+.quick-item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.quick-icon {
+  width: 66rpx;
+  height: 66rpx;
+  margin-right: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.quick-add {
+  color: #2F6B5F;
+  background: #E8F3EF;
+}
+
+.quick-chart {
+  color: #A16B25;
+  background: #FAF1DF;
+  font-size: 25rpx;
+}
+
+.quick-title {
+  display: block;
+  color: #263438;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.quick-desc {
+  display: block;
+  margin-top: 2rpx;
+  color: #929B9D;
+  font-size: 21rpx;
+}
+
+.quick-line {
+  width: 2rpx;
+  height: 58rpx;
+  margin: 0 22rpx;
+  background: #EEF1EE;
+}
+
+.recent-card {
+  padding: 0 26rpx;
+}
+
+.tx-row {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0;
+}
+
+.tx-row-border {
+  border-bottom: 2rpx solid #F0F2EF;
+}
+
+.tx-icon {
+  flex: none;
+  width: 76rpx;
+  height: 76rpx;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 23rpx;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.tx-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.tx-title-line {
+  display: flex;
+  align-items: center;
+}
+
+.tx-title {
+  color: #263438;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.tx-type {
+  margin-left: 12rpx;
+  padding: 2rpx 10rpx;
+  color: #788587;
+  background: #F0F3F1;
+  border-radius: 8rpx;
+  font-size: 19rpx;
+}
+
+.tx-note {
+  display: block;
+  max-width: 320rpx;
+  margin-top: 5rpx;
+  overflow: hidden;
+  color: #8A9597;
+  font-size: 23rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-side {
+  flex: none;
+  margin-left: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.tx-amount {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.income-text {
+  color: #2F8067;
+}
+
+.expense-text {
+  color: #C85845;
+}
+
+.tx-date {
+  margin-top: 4rpx;
+  color: #9BA4A5;
+  font-size: 21rpx;
+}
+
+.recent-empty {
+  margin-top: 0;
+}
+

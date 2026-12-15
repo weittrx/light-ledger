@@ -1,0 +1,131 @@
+.detail-page {
+  padding-top: 22rpx;
+}
+
+.state-actions {
+  display: flex;
+  justify-content: center;
+  gap: 18rpx;
+}
+
+.detail-hero {
+  padding: 42rpx 32rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #FFFFFF;
+  border-radius: 34rpx;
+  box-shadow: 0 22rpx 44rpx rgba(35, 55, 51, 0.2);
+}
+
+.hero-expense {
+  background: linear-gradient(145deg, #B85343 0%, #D96C52 100%);
+  box-shadow: 0 22rpx 44rpx rgba(184, 83, 67, 0.22);
+}
+
+.hero-income {
+  background: linear-gradient(145deg, #286156 0%, #3B8772 100%);
+  box-shadow: 0 22rpx 44rpx rgba(47, 107, 95, 0.22);
+}
+
+.detail-hero-icon {
+  width: 92rpx;
+  height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 29rpx;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.detail-category {
+  margin-top: 20rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.detail-amount {
+  margin-top: 8rpx;
+  font-size: 68rpx;
+  font-weight: 800;
+  letter-spacing: -1rpx;
+  line-height: 1.25;
+}
+
+.detail-hero-tags {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+
+.detail-tag {
+  padding: 7rpx 18rpx;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+
+.info-card {
+  margin-top: 22rpx;
+  padding: 8rpx 28rpx;
+}
+
+.info-row {
+  min-height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2rpx solid #F0F2EF;
+}
+
+.info-row-note {
+  align-items: flex-start;
+  padding: 28rpx 0;
+  border-bottom: none;
+}
+
+.info-label {
+  flex: none;
+  color: #7B8789;
+  font-size: 25rpx;
+}
+
+.info-value {
+  color: #263438;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.info-note {
+  max-width: 430rpx;
+  color: #263438;
+  text-align: right;
+  font-size: 27rpx;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.meta-card {
+  margin-top: 20rpx;
+  padding: 24rpx 28rpx;
+}
+
+.meta-line {
+  display: block;
+  color: #96A0A1;
+  font-size: 22rpx;
+  line-height: 1.8;
+}
+
+.action-row {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 28rpx;
+}
+
+.action-button {
+  flex: 1;
+}
+

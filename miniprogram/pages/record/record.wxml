@@ -1,0 +1,104 @@
+<view class="page record-page">
+  <view class="card loading-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text>正在加载记录...</text>
+  </view>
+
+  <view class="card state-card" wx:elif="{{loadError}}">
+    <view class="state-icon">!</view>
+    <text class="state-title">无法打开这条记录</text>
+    <text class="state-text">{{loadError}}</text>
+    <view class="state-actions">
+      <button class="btn btn-secondary btn-small" bindtap="retryLoad">重试</button>
+      <button class="btn btn-ghost btn-small" bindtap="goBack">返回</button>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="type-tabs card">
+      <view
+        class="type-tab {{type === 'expense' ? 'active expense-active' : ''}}"
+        data-type="expense"
+        bindtap="onTypeTap"
+      >支出</view>
+      <view
+        class="type-tab {{type === 'income' ? 'active income-active' : ''}}"
+        data-type="income"
+        bindtap="onTypeTap"
+      >收入</view>
+    </view>
+
+    <view class="amount-card card">
+      <text class="amount-label">{{type === 'expense' ? '支出金额' : '收入金额'}}</text>
+      <view class="amount-row">
+        <text class="amount-symbol">¥</text>
+        <input
+          class="amount-input"
+          type="digit"
+          maxlength="10"
+          value="{{amountInput}}"
+          placeholder="0.00"
+          placeholder-class="amount-placeholder"
+          cursor-spacing="30"
+          bindinput="onAmountInput"
+        />
+      </view>
+      <text class="amount-hint">最多两位小数，单笔上限 1,000,000.00 元</text>
+    </view>
+
+    <view class="form-card card">
+      <text class="block-label">选择分类</text>
+      <view class="category-grid">
+        <view
+          class="category-item {{activeCategory === item.name ? 'active' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="name"
+          data-name="{{item.name}}"
+          bindtap="onCategoryTap"
+          style="background: {{activeCategory === item.name ? item.soft : '#F5F7F4'}}; border-color: {{activeCategory === item.name ? item.color : 'transparent'}};"
+        >
+          <view
+            class="category-icon"
+            style="color: {{activeCategory === item.name ? '#FFFFFF' : item.color}}; background: {{activeCategory === item.name ? item.color : item.soft}};"
+          >{{item.icon}}</view>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+
+      <view class="detail-row">
+        <text class="detail-label">日期</text>
+        <picker mode="date" value="{{date}}" bindchange="onDateChange">
+          <view class="detail-value date-value">
+            <text>{{date}}</text>
+            <text class="detail-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="note-block">
+        <view class="note-head">
+          <text class="detail-label">备注</text>
+          <text class="note-count">{{note.length}}/100</text>
+        </view>
+        <textarea
+          class="note-input"
+          value="{{note}}"
+          maxlength="100"
+          placeholder="写点什么，方便以后回想（选填）"
+          placeholder-class="input-placeholder"
+          bindinput="onNoteInput"
+        />
+      </view>
+    </view>
+
+    <view class="form-error" wx:if="{{formError}}">{{formError}}</view>
+
+    <button
+      class="btn btn-primary btn-block save-btn"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="submit"
+    >{{submitting ? '正在保存...' : (isEdit ? '保存修改' : '保存记录')}}</button>
+  </block>
+</view>
+
