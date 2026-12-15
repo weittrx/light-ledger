@@ -1,0 +1,157 @@
+<view class="page stats-page">
+  <view class="filter-card card">
+    <view class="segmented">
+      <view
+        class="seg-item {{period === 'week' ? 'active' : ''}}"
+        data-period="week"
+        bindtap="onPeriodTap"
+      >周统计</view>
+      <view
+        class="seg-item {{period === 'month' ? 'active' : ''}}"
+        data-period="month"
+        bindtap="onPeriodTap"
+      >月统计</view>
+    </view>
+
+    <view class="date-nav">
+      <view class="date-arrow" data-delta="-1" bindtap="shiftPeriod">‹</view>
+      <picker mode="date" value="{{anchor}}" bindchange="onDateChange">
+        <view class="date-picker-label">
+          <text>{{periodLabel}}</text>
+          <text class="date-caret">⌄</text>
+        </view>
+      </picker>
+      <view class="date-arrow" data-delta="1" bindtap="shiftPeriod">›</view>
+    </view>
+  </view>
+
+  <view class="summary-card card">
+    <view class="summary-top">
+      <view>
+        <text class="summary-caption">{{period === 'week' ? '本周结余' : '本月结余'}}</text>
+        <text class="summary-balance {{balanceNegative ? 'negative' : ''}}">{{balanceText}}</text>
+      </view>
+      <view class="summary-chip">{{periodLabel}}</view>
+    </view>
+    <view class="summary-grid">
+      <view class="summary-cell">
+        <text class="summary-label">收入</text>
+        <text class="summary-value income-text">{{incomeText}}</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-cell">
+        <text class="summary-label">支出</text>
+        <text class="summary-value expense-text">{{expenseText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card loading-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text>正在生成统计图表...</text>
+  </view>
+
+  <view class="card state-card" wx:elif="{{errorMessage}}">
+    <view class="state-icon">!</view>
+    <text class="state-title">统计加载失败</text>
+    <text class="state-text">{{errorMessage}}</text>
+    <button class="btn btn-secondary btn-small inline-btn" bindtap="retry">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="card state-card" wx:if="{{!hasData}}">
+      <view class="state-icon">图</view>
+      <text class="state-title">这个周期还没有可统计的数据</text>
+      <text class="state-text">记下一笔收支后，趋势与分类占比会立即生成。</text>
+      <button class="btn btn-primary btn-small inline-btn" bindtap="goAdd">去记一笔</button>
+    </view>
+
+    <block wx:else>
+      <view class="chart-card card">
+        <view class="chart-head">
+          <view>
+            <text class="chart-title">{{trendMode === 'expense' ? '支出趋势' : '收入趋势'}}</text>
+            <text class="chart-sub">最高 {{trendMaxText}}</text>
+          </view>
+          <view class="mini-tabs">
+            <view
+              class="mini-tab {{trendMode === 'expense' ? 'active-expense' : ''}}"
+              data-mode="expense"
+              bindtap="onTrendModeTap"
+            >支出</view>
+            <view
+              class="mini-tab {{trendMode === 'income' ? 'active-income' : ''}}"
+              data-mode="income"
+              bindtap="onTrendModeTap"
+            >收入</view>
+          </view>
+        </view>
+
+        <scroll-view class="trend-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+          <view class="trend-chart {{period === 'week' ? 'trend-chart-week' : ''}}">
+            <view class="trend-col" wx:for="{{trendBars}}" wx:key="date">
+              <text class="trend-value">{{showBarValues && item.value > 0 ? item.valueText : ''}}</text>
+              <view class="bar-area">
+                <view
+                  class="trend-bar {{trendMode === 'expense' ? 'expense-bar' : 'income-bar'}} {{item.value === 0 ? 'zero-bar' : ''}}"
+                  style="height: {{item.barHeight}}rpx;"
+                ></view>
+              </view>
+              <text class="trend-label">{{item.label}}</text>
+            </view>
+          </view>
+        </scroll-view>
+        <text class="chart-foot">{{period === 'week' ? '按周一至周日展示' : '按日期展示，左右滑动查看完整月份'}} · 单位：元</text>
+      </view>
+
+      <view class="chart-card card">
+        <view class="chart-head">
+          <view>
+            <text class="chart-title">{{categoryMode === 'expense' ? '支出构成' : '收入构成'}}</text>
+            <text class="chart-sub">按分类金额从高到低排列</text>
+          </view>
+          <view class="mini-tabs">
+            <view
+              class="mini-tab {{categoryMode === 'expense' ? 'active-expense' : ''}}"
+              data-mode="expense"
+              bindtap="onCategoryModeTap"
+            >支出</view>
+            <view
+              class="mini-tab {{categoryMode === 'income' ? 'active-income' : ''}}"
+              data-mode="income"
+              bindtap="onCategoryModeTap"
+            >收入</view>
+          </view>
+        </view>
+
+        <view class="category-chart" wx:if="{{categoryItems.length}}">
+          <view
+            class="category-row"
+            wx:for="{{categoryItems}}"
+            wx:key="category"
+          >
+            <view
+              class="category-mark"
+              style="color: {{item.meta.color}}; background: {{item.meta.soft}};"
+            >{{item.meta.icon}}</view>
+            <view class="category-main">
+              <view class="category-line">
+                <text class="category-name">{{item.category}}</text>
+                <text class="category-percent">{{item.percentText}}</text>
+              </view>
+              <view class="category-track">
+                <view class="category-fill" style="{{item.barStyle}}"></view>
+              </view>
+            </view>
+            <text class="category-amount">{{item.amountText}}</text>
+          </view>
+        </view>
+
+        <view class="category-empty" wx:else>
+          本周期暂无{{categoryMode === 'expense' ? '支出' : '收入'}}分类数据
+        </view>
+      </view>
+    </block>
+  </block>
+</view>
+

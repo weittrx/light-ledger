@@ -1,0 +1,102 @@
+<view class="page profile-page">
+  <view class="card loading-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text>正在读取账户信息...</text>
+  </view>
+
+  <view class="card state-card" wx:elif="{{errorMessage}}">
+    <view class="state-icon">!</view>
+    <text class="state-title">账户信息加载失败</text>
+    <text class="state-text">{{errorMessage}}</text>
+    <button class="btn btn-secondary btn-small inline-btn" bindtap="retry">重新加载</button>
+  </view>
+
+  <block wx:else>
+    <view class="account-card">
+      <view class="account-avatar">{{userInitial}}</view>
+      <view class="account-main">
+        <text class="account-name">{{username}}</text>
+        <text class="account-sub">{{joinText || '个人记账账户'}}</text>
+      </view>
+      <view class="account-badge">已登录</view>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">本月计划</text>
+      <text class="section-link">留空或填 0 表示不设置</text>
+    </view>
+
+    <view class="settings-card card">
+      <view class="setting-item">
+        <view class="setting-head">
+          <view class="setting-title-wrap">
+            <view class="setting-dot goal-dot"></view>
+            <text class="setting-title">存钱目标</text>
+          </view>
+          <text class="setting-tip">本月结余达到该金额</text>
+        </view>
+        <view class="money-input-wrap">
+          <text class="money-symbol">¥</text>
+          <input
+            class="money-input"
+            type="digit"
+            maxlength="10"
+            value="{{goalInput}}"
+            placeholder="0.00"
+            placeholder-class="money-placeholder"
+            bindinput="onGoalInput"
+          />
+        </view>
+      </view>
+
+      <view class="setting-divider"></view>
+
+      <view class="setting-item">
+        <view class="setting-head">
+          <view class="setting-title-wrap">
+            <view class="setting-dot limit-dot"></view>
+            <text class="setting-title">消费红线</text>
+          </view>
+          <text class="setting-tip">本月支出不超过该金额</text>
+        </view>
+        <view class="money-input-wrap">
+          <text class="money-symbol">¥</text>
+          <input
+            class="money-input"
+            type="digit"
+            maxlength="10"
+            value="{{limitInput}}"
+            placeholder="0.00"
+            placeholder-class="money-placeholder"
+            bindinput="onLimitInput"
+          />
+        </view>
+      </view>
+
+      <view class="form-error settings-error" wx:if="{{formError}}">{{formError}}</view>
+
+      <button
+        class="btn btn-primary btn-block"
+        loading="{{saving}}"
+        disabled="{{saving}}"
+        bindtap="saveSettings"
+      >{{saving ? '正在保存...' : '保存本月计划'}}</button>
+    </view>
+
+    <view class="explain-card card">
+      <text class="explain-title">计算口径</text>
+      <view class="explain-row">
+        <text class="explain-index">1</text>
+        <text class="explain-text">存钱进度按“本月收入 - 本月支出”计算，结余为负数时进度记为 0。</text>
+      </view>
+      <view class="explain-row">
+        <text class="explain-index">2</text>
+        <text class="explain-text">消费红线达到 80% 时提醒“接近红线”，超过上限后标记“已超支”。</text>
+      </view>
+    </view>
+
+    <button class="btn btn-danger btn-block logout-btn" bindtap="logout">退出登录</button>
+    <text class="version-text">轻记账 · 课程项目 1.0.0</text>
+  </block>
+</view>
+

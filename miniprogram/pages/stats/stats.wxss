@@ -1,0 +1,350 @@
+.stats-page {
+  padding-top: 22rpx;
+}
+
+.filter-card {
+  padding: 24rpx;
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding: 4rpx;
+}
+
+.date-arrow {
+  width: 66rpx;
+  height: 66rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3B504D;
+  background: #F1F4F1;
+  border-radius: 20rpx;
+  font-size: 44rpx;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.date-picker-label {
+  display: flex;
+  align-items: center;
+  color: #263438;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.date-caret {
+  margin-left: 8rpx;
+  color: #7F8B8D;
+  font-size: 27rpx;
+}
+
+.summary-card {
+  margin-top: 20rpx;
+  padding: 28rpx;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F6FBF8 100%);
+}
+
+.summary-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.summary-caption {
+  display: block;
+  color: #7C898B;
+  font-size: 24rpx;
+}
+
+.summary-balance {
+  display: block;
+  margin-top: 4rpx;
+  color: #1F2A2E;
+  font-size: 54rpx;
+  font-weight: 800;
+  letter-spacing: -1rpx;
+  line-height: 1.3;
+}
+
+.summary-balance.negative {
+  color: #C85845;
+}
+
+.summary-chip {
+  max-width: 330rpx;
+  padding: 10rpx 18rpx;
+  overflow: hidden;
+  color: #2F6B5F;
+  background: #E8F3EF;
+  border-radius: 999rpx;
+  font-size: 21rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-grid {
+  display: flex;
+  align-items: center;
+  margin-top: 26rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid #EAF0EC;
+}
+
+.summary-cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-label {
+  color: #8B9698;
+  font-size: 22rpx;
+}
+
+.summary-value {
+  margin-top: 4rpx;
+  color: #263438;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.summary-divider {
+  width: 2rpx;
+  height: 50rpx;
+  margin: 0 28rpx;
+  background: #E9EEEA;
+}
+
+.income-text {
+  color: #2F8067;
+}
+
+.expense-text {
+  color: #C85845;
+}
+
+.inline-btn {
+  display: inline-flex;
+}
+
+.chart-card {
+  margin-top: 20rpx;
+  padding: 28rpx 24rpx 24rpx;
+}
+
+.chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.chart-title {
+  display: block;
+  color: #263438;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.chart-sub {
+  display: block;
+  margin-top: 5rpx;
+  color: #8C9799;
+  font-size: 22rpx;
+}
+
+.mini-tabs {
+  display: flex;
+  padding: 5rpx;
+  background: #F0F3F0;
+  border-radius: 16rpx;
+}
+
+.mini-tab {
+  height: 50rpx;
+  padding: 0 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #778487;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.mini-tab.active-expense {
+  color: #B94F3F;
+  background: #FFFFFF;
+  box-shadow: 0 4rpx 10rpx rgba(35, 55, 51, 0.06);
+}
+
+.mini-tab.active-income {
+  color: #2B755F;
+  background: #FFFFFF;
+  box-shadow: 0 4rpx 10rpx rgba(35, 55, 51, 0.06);
+}
+
+.trend-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.trend-chart {
+  display: inline-flex;
+  align-items: flex-end;
+  padding: 0 8rpx;
+}
+
+.trend-chart-week {
+  width: 100%;
+  display: flex;
+  padding: 0;
+}
+
+.trend-col {
+  flex: none;
+  width: 58rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trend-chart-week .trend-col {
+  flex: 1;
+  width: auto;
+}
+
+.trend-value {
+  height: 32rpx;
+  color: #7E8A8C;
+  font-size: 18rpx;
+  line-height: 32rpx;
+  white-space: nowrap;
+}
+
+.bar-area {
+  width: 100%;
+  height: 160rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 2rpx solid #E9EEEA;
+}
+
+.trend-bar {
+  width: 26rpx;
+  min-height: 4rpx;
+  border-radius: 10rpx 10rpx 4rpx 4rpx;
+  transition: height 0.25s ease;
+}
+
+.trend-chart-week .trend-bar {
+  width: 34rpx;
+}
+
+.expense-bar {
+  background: linear-gradient(180deg, #ED8A6D 0%, #D65F49 100%);
+}
+
+.income-bar {
+  background: linear-gradient(180deg, #6CAF9C 0%, #2F8067 100%);
+}
+
+.zero-bar {
+  background: #DCE4E0;
+}
+
+.trend-label {
+  height: 38rpx;
+  padding-top: 10rpx;
+  color: #7F8B8D;
+  font-size: 21rpx;
+  line-height: 28rpx;
+}
+
+.chart-foot {
+  display: block;
+  margin-top: 16rpx;
+  color: #9AA4A5;
+  font-size: 21rpx;
+}
+
+.category-chart {
+  padding-top: 2rpx;
+}
+
+.category-row {
+  display: flex;
+  align-items: center;
+  padding: 17rpx 0;
+}
+
+.category-mark {
+  flex: none;
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: 17rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.category-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.category-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.category-name {
+  color: #334448;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.category-percent {
+  color: #8A9597;
+  font-size: 21rpx;
+}
+
+.category-track {
+  height: 10rpx;
+  margin-top: 10rpx;
+  overflow: hidden;
+  background: #EEF2EF;
+  border-radius: 999rpx;
+}
+
+.category-fill {
+  height: 100%;
+  border-radius: 999rpx;
+}
+
+.category-amount {
+  flex: none;
+  width: 150rpx;
+  margin-left: 18rpx;
+  color: #263438;
+  text-align: right;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.category-empty {
+  padding: 34rpx 0 20rpx;
+  color: #8E999B;
+  text-align: center;
+  font-size: 25rpx;
+}
+

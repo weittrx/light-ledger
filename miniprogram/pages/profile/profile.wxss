@@ -1,0 +1,203 @@
+.profile-page {
+  padding-top: 22rpx;
+}
+
+.inline-btn {
+  display: inline-flex;
+}
+
+.account-card {
+  display: flex;
+  align-items: center;
+  padding: 34rpx 30rpx;
+  color: #FFFFFF;
+  background: linear-gradient(145deg, #275B52 0%, #3A786B 100%);
+  border-radius: 32rpx;
+  box-shadow: 0 22rpx 42rpx rgba(39, 91, 80, 0.22);
+}
+
+.account-avatar {
+  flex: none;
+  width: 94rpx;
+  height: 94rpx;
+  margin-right: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #285C53;
+  background: #FFFFFF;
+  border-radius: 30rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.account-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-name {
+  display: block;
+  overflow: hidden;
+  font-size: 34rpx;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-sub {
+  display: block;
+  margin-top: 6rpx;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 23rpx;
+}
+
+.account-badge {
+  flex: none;
+  padding: 8rpx 17rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999rpx;
+  font-size: 21rpx;
+}
+
+.settings-card {
+  padding: 30rpx 28rpx 28rpx;
+}
+
+.setting-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.setting-title-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.setting-dot {
+  width: 14rpx;
+  height: 14rpx;
+  margin-right: 11rpx;
+  border-radius: 50%;
+}
+
+.goal-dot {
+  background: #2F8067;
+}
+
+.limit-dot {
+  background: #DE6C4D;
+}
+
+.setting-title {
+  color: #2B3A3E;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.setting-tip {
+  color: #929C9E;
+  font-size: 21rpx;
+}
+
+.money-input-wrap {
+  display: flex;
+  align-items: center;
+  height: 90rpx;
+  padding: 0 24rpx;
+  background: #F3F6F3;
+  border-radius: 22rpx;
+}
+
+.money-symbol {
+  margin-right: 14rpx;
+  color: #34474B;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.money-input {
+  flex: 1;
+  height: 90rpx;
+  color: #1F2A2E;
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 90rpx;
+}
+
+.money-placeholder {
+  color: #B8C0BF;
+  font-size: 34rpx;
+  font-weight: 500;
+}
+
+.setting-divider {
+  height: 2rpx;
+  margin: 30rpx 0;
+  background: #EDF0ED;
+}
+
+.settings-error {
+  margin-top: 24rpx;
+  margin-bottom: 0;
+}
+
+.settings-card .btn-primary {
+  margin-top: 28rpx;
+}
+
+.explain-card {
+  margin-top: 22rpx;
+  padding: 28rpx 26rpx 22rpx;
+}
+
+.explain-title {
+  display: block;
+  margin-bottom: 18rpx;
+  color: #2B3A3E;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.explain-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+}
+
+.explain-index {
+  flex: none;
+  width: 34rpx;
+  height: 34rpx;
+  margin: 2rpx 14rpx 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2F6B5F;
+  background: #E8F3EF;
+  border-radius: 50%;
+  font-size: 19rpx;
+  font-weight: 700;
+}
+
+.explain-text {
+  flex: 1;
+  color: #6E7C7F;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.logout-btn {
+  margin-top: 28rpx;
+}
+
+.version-text {
+  display: block;
+  margin-top: 28rpx;
+  color: #A0A9AA;
+  text-align: center;
+  font-size: 22rpx;
+}
+
