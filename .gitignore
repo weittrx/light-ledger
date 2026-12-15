@@ -12,5 +12,6 @@ tmp/
 dist/
 *.zip
 .gitconfig.local
+miniprogram/project.private.config.json
 
 
