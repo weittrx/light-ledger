@@ -10,6 +10,7 @@ backend/data/*.db-*
 .DS_Store
 tmp/
 dist/
+docs/
 *.zip
 .gitconfig.local
 miniprogram/project.private.config.json

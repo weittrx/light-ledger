@@ -1,6 +1,6 @@
 # 轻记账
 
-面向个人日常收支记录的微信小程序课程项目。前端使用微信小程序原生 WXML/WXSS/JavaScript，后端使用 FastAPI + SQLite，提供注册登录、收支记录、账单筛选、存钱目标、消费红线以及周/月度统计图表。
+面向个人日常收支记录的微信小程序。前端使用微信小程序原生 WXML/WXSS/JavaScript，后端使用 FastAPI + SQLite，提供注册登录、收支记录、账单筛选、存钱目标、消费红线以及周/月度累计收支趋势、目标进度与分类统计。
 
 ## 项目结构
 
@@ -14,8 +14,7 @@
 │  ├─ pages/                7 个页面
 │  └─ utils/                请求、格式化、日期与分类工具
 ├─ scripts/                 一键启动与演示数据脚本
-├─ tests/                   小程序纯函数与静态检查
-└─ docs/                    功能、接口、测试与过程记录
+└─ tests/                   小程序纯函数与静态检查
 ```
 
 ## 快速启动
@@ -87,20 +86,20 @@ $env:PYTHONPATH = "$PWD\backend"
 .\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
 
-小程序工具函数与静态检查：
+小程序工具函数、页面逻辑与请求层检查：
 
 ```powershell
-node --test tests\test_miniprogram.js
+node --test tests\test_miniprogram.js tests\test_miniprogram_pages.js tests\test_request.js
 ```
 
 ## 功能与页面
 
 - 7 个页面：登录/注册、首页、账单、新增/编辑记录、明细详情、统计、我的。
-- 8 项 MVP 功能：注册登录、月度总览、新增收支、账单筛选、详情编辑删除、存钱目标、消费红线、周/月统计图表。
+- 8 项核心功能：注册登录、月度总览、新增收支、账单筛选、详情编辑删除、存钱目标、消费红线、周/月累计趋势与分类统计图表。
 - 金额统一以整数“分”保存和传输，避免浮点误差。
 - 密码使用 PBKDF2-HMAC-SHA256 加盐哈希，登录令牌使用 HS256 JWT。
 - 所有账单查询均限定当前登录用户，越权访问返回 404。
-- 统计接口按日期和分类执行 SQL 聚合，返回趋势点与分类占比。
+- 统计接口按日期和分类执行 SQL 聚合，返回每日趋势点、目标/红线设置与分类占比；统计页用三条累计折线展示收入、支出与结余走势，月统计用独立进度条展示目标与红线状态，周统计仅保留走势并提示切换月统计查看。
 
 ## 配置项
 
@@ -113,8 +112,4 @@ node --test tests\test_miniprogram.js
 | `LEDGER_TOKEN_TTL_SECONDS` | `604800` | 登录令牌有效期，默认 7 天 |
 
 项目不调用大模型 API，不包含任何真实 API Key。
-
-## 打包提醒
-
-课程提交压缩包只包含源码和必要配置，不要包含 `.venv/`、`__pycache__/`、`.pytest_cache/`、`node_modules/`、`tmp/`、日志或 `.db` 数据文件。
 

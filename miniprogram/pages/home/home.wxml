@@ -85,24 +85,6 @@
       </view>
     </view>
 
-    <view class="quick-card card">
-      <view class="quick-item" bindtap="goAdd">
-        <view class="quick-icon quick-add">＋</view>
-        <view>
-          <text class="quick-title">记一笔</text>
-          <text class="quick-desc">记录今天的收支</text>
-        </view>
-      </view>
-      <view class="quick-line"></view>
-      <view class="quick-item" bindtap="goStats">
-        <view class="quick-icon quick-chart">图</view>
-        <view>
-          <text class="quick-title">看统计</text>
-          <text class="quick-desc">周度与月度趋势</text>
-        </view>
-      </view>
-    </view>
-
     <view class="section-head">
       <text class="section-title">最近记录</text>
       <text class="section-link" bindtap="goBills">查看全部 ›</text>

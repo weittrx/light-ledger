@@ -452,6 +452,15 @@ def test_settings_rejects_invalid_payloads(client: TestClient, payload: dict) ->
 def test_weekly_and_monthly_stats_aggregation(client: TestClient) -> None:
     token = register(client)["token"]
     headers = auth_headers(token)
+    settings_response = client.put(
+        "/api/settings",
+        headers=headers,
+        json={
+            "monthly_saving_goal_cents": 120_000,
+            "monthly_expense_limit_cents": 80_000,
+        },
+    )
+    assert settings_response.status_code == 200
 
     create_transaction(client, token, tx_type="income", amount_cents=100_000, category="生活费", occurred_on="2026-12-14")
     create_transaction(client, token, amount_cents=1_200, category="餐饮", occurred_on="2026-12-14")
@@ -471,6 +480,8 @@ def test_weekly_and_monthly_stats_aggregation(client: TestClient) -> None:
     assert week_data["income_cents"] == 100_000
     assert week_data["expense_cents"] == 2_500
     assert week_data["balance_cents"] == 97_500
+    assert week_data["monthly_saving_goal_cents"] == 120_000
+    assert week_data["monthly_expense_limit_cents"] == 80_000
     assert len(week_data["daily_series"]) == 7
     assert [point["label"] for point in week_data["daily_series"]] == list("一二三四五六日")
     assert week_data["daily_series"][0]["expense_cents"] == 1_200
@@ -491,6 +502,8 @@ def test_weekly_and_monthly_stats_aggregation(client: TestClient) -> None:
     assert month_data["end_date"] == "2026-12-31"
     assert month_data["income_cents"] == 100_000
     assert month_data["expense_cents"] == 3_500
+    assert month_data["monthly_saving_goal_cents"] == 120_000
+    assert month_data["monthly_expense_limit_cents"] == 80_000
     assert len(month_data["daily_series"]) == 31
     assert month_data["expense_categories"] == [
         {"category": "餐饮", "amount_cents": 1_700, "percent": 48.6},
@@ -524,6 +537,8 @@ def test_empty_stats_and_recent_transactions_order(client: TestClient) -> None:
     ).json()
     assert empty["income_cents"] == 0
     assert empty["expense_cents"] == 0
+    assert empty["monthly_saving_goal_cents"] == 0
+    assert empty["monthly_expense_limit_cents"] == 0
     assert empty["expense_categories"] == []
     assert all(point["expense_cents"] == 0 for point in empty["daily_series"])
 

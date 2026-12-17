@@ -25,7 +25,7 @@
     </view>
   </view>
 
-  <view class="summary-card card">
+  <view class="summary-card card" wx:if="{{!loading && !errorMessage}}">
     <view class="summary-top">
       <view>
         <text class="summary-caption">{{period === 'week' ? '本周结余' : '本月结余'}}</text>
@@ -67,41 +67,140 @@
     </view>
 
     <block wx:else>
-      <view class="chart-card card">
-        <view class="chart-head">
-          <view>
-            <text class="chart-title">{{trendMode === 'expense' ? '支出趋势' : '收入趋势'}}</text>
-            <text class="chart-sub">最高 {{trendMaxText}}</text>
+      <view
+        class="card plan-hint"
+        wx:if="{{period === 'week'}}"
+        data-period="month"
+        bindtap="onPeriodTap"
+      >
+        <view class="plan-hint-main">
+          <text class="plan-hint-title">目标与消费红线按月度设置</text>
+          <text class="plan-hint-desc">周统计不展示进度，切换月统计查看</text>
+        </view>
+        <text class="plan-hint-link">查看月统计 ›</text>
+      </view>
+
+      <view class="card metric-card" wx:if="{{period === 'month' && planMetrics}}">
+        <view class="metric-row">
+          <view class="metric-head">
+            <view class="metric-title">
+              <text>存钱目标</text>
+              <view class="status-pill {{planMetrics.goal.statusClass}}">{{planMetrics.goal.statusLabel}}</view>
+            </view>
+            <view class="metric-numbers">
+              <text class="metric-primary">{{planMetrics.goal.savedText}}</text>
+              <text> / {{planMetrics.goal.targetText}}</text>
+            </view>
           </view>
-          <view class="mini-tabs">
-            <view
-              class="mini-tab {{trendMode === 'expense' ? 'active-expense' : ''}}"
-              data-mode="expense"
-              bindtap="onTrendModeTap"
-            >支出</view>
-            <view
-              class="mini-tab {{trendMode === 'income' ? 'active-income' : ''}}"
-              data-mode="income"
-              bindtap="onTrendModeTap"
-            >收入</view>
+          <view class="bullet">
+            <view class="bullet-track">
+              <view class="bullet-fill fill-goal" style="width: {{planMetrics.goal.fillWidth}}%;"></view>
+              <view class="bullet-marker marker-goal" wx:if="{{planMetrics.goal.hasTarget}}"></view>
+            </view>
+            <view class="bullet-labels">
+              <text class="{{planMetrics.goal.hasTarget ? 'label-goal' : 'label-empty'}}">{{planMetrics.goal.lineLabel}}</text>
+            </view>
           </view>
         </view>
 
-        <scroll-view class="trend-scroll" scroll-x enhanced show-scrollbar="{{false}}">
-          <view class="trend-chart {{period === 'week' ? 'trend-chart-week' : ''}}">
-            <view class="trend-col" wx:for="{{trendBars}}" wx:key="date">
-              <text class="trend-value">{{showBarValues && item.value > 0 ? item.valueText : ''}}</text>
-              <view class="bar-area">
-                <view
-                  class="trend-bar {{trendMode === 'expense' ? 'expense-bar' : 'income-bar'}} {{item.value === 0 ? 'zero-bar' : ''}}"
-                  style="height: {{item.barHeight}}rpx;"
-                ></view>
-              </view>
-              <text class="trend-label">{{item.label}}</text>
+        <view class="metric-row">
+          <view class="metric-head">
+            <view class="metric-title">
+              <text>消费红线</text>
+              <view class="status-pill {{planMetrics.limit.statusClass}}">{{planMetrics.limit.statusLabel}}</view>
+            </view>
+            <view class="metric-numbers">
+              <text class="metric-primary">{{planMetrics.limit.spentText}}</text>
+              <text> / {{planMetrics.limit.limitText}}</text>
             </view>
           </view>
-        </scroll-view>
-        <text class="chart-foot">{{period === 'week' ? '按周一至周日展示' : '按日期展示，左右滑动查看完整月份'}} · 单位：元</text>
+          <view class="bullet">
+            <view class="bullet-track">
+              <view class="bullet-fill {{planMetrics.limit.fillClass}}" style="width: {{planMetrics.limit.fillWidth}}%;"></view>
+              <view class="bullet-marker marker-warn" wx:if="{{planMetrics.limit.hasLimit}}"></view>
+              <view class="bullet-marker marker-red" wx:if="{{planMetrics.limit.hasLimit}}"></view>
+            </view>
+            <view class="bullet-labels" wx:if="{{planMetrics.limit.hasLimit}}">
+              <text class="label-warn">80% 警戒</text>
+              <text class="label-red">{{planMetrics.limit.lineLabel}}</text>
+            </view>
+            <view class="bullet-labels" wx:else>
+              <text class="label-empty">{{planMetrics.limit.lineLabel}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="chart-card card">
+        <view class="chart-head">
+          <view>
+            <text class="chart-title">累计收支趋势</text>
+            <text class="chart-sub">{{period === 'week' ? '本周累计走势' : '本月累计走势'}} · 单位：元</text>
+          </view>
+          <view class="trend-legend">
+            <view class="legend-item">
+              <view class="legend-line income"></view>
+              <text>收入</text>
+            </view>
+            <view class="legend-item">
+              <view class="legend-line expense"></view>
+              <text>支出</text>
+            </view>
+            <view class="legend-item">
+              <view class="legend-line balance"></view>
+              <text>结余</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="trend-shell">
+          <view class="axis-column">
+            <text
+              class="axis-tick"
+              wx:for="{{trendChart.ticks}}"
+              wx:key="value"
+              style="top: {{item.y}}rpx;"
+            >{{item.label}}</text>
+          </view>
+          <scroll-view class="trend-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+            <view class="trend-canvas" style="{{trendChart.widthStyle}}">
+              <view
+                class="grid-line {{item.zero ? 'grid-zero' : ''}}"
+                wx:for="{{trendChart.ticks}}"
+                wx:key="value"
+                style="top: {{item.y}}rpx;"
+              ></view>
+              <view
+                class="line-layer"
+                wx:for="{{trendChart.series}}"
+                wx:for-item="series"
+                wx:key="key"
+              >
+                <view
+                  class="trend-segment {{series.className}}-segment"
+                  wx:for="{{series.segments}}"
+                  wx:for-item="segment"
+                  wx:key="key"
+                  style="{{segment.style}}"
+                ></view>
+                <view
+                  class="trend-point {{series.className}}-point"
+                  wx:for="{{series.points}}"
+                  wx:for-item="point"
+                  wx:key="key"
+                  style="{{point.style}}"
+                ></view>
+              </view>
+              <text
+                class="x-label {{item.className}}"
+                wx:for="{{trendChart.xLabels}}"
+                wx:key="key"
+                style="{{item.style}}"
+              >{{item.label}}</text>
+            </view>
+          </scroll-view>
+        </view>
+        <text class="chart-foot">{{period === 'week' ? '周统计只展示收支走势；目标与消费红线为月度设置。' : '目标进度和消费红线已在上方单独展示，趋势图只关注收支变化。'}}</text>
       </view>
 
       <view class="chart-card card">

@@ -265,64 +265,6 @@
   font-weight: 600;
 }
 
-.quick-card {
-  display: flex;
-  align-items: center;
-  margin-top: 22rpx;
-  padding: 24rpx 28rpx;
-}
-
-.quick-item {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-}
-
-.quick-icon {
-  width: 66rpx;
-  height: 66rpx;
-  margin-right: 18rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 20rpx;
-  font-size: 30rpx;
-  font-weight: 700;
-}
-
-.quick-add {
-  color: #2F6B5F;
-  background: #E8F3EF;
-}
-
-.quick-chart {
-  color: #A16B25;
-  background: #FAF1DF;
-  font-size: 25rpx;
-}
-
-.quick-title {
-  display: block;
-  color: #263438;
-  font-size: 27rpx;
-  font-weight: 700;
-}
-
-.quick-desc {
-  display: block;
-  margin-top: 2rpx;
-  color: #929B9D;
-  font-size: 21rpx;
-}
-
-.quick-line {
-  width: 2rpx;
-  height: 58rpx;
-  margin: 0 22rpx;
-  background: #EEF1EE;
-}
-
 .recent-card {
   padding: 0 26rpx;
 }

@@ -133,10 +133,6 @@ Page({
     wx.switchTab({ url: '/pages/bills/bills' })
   },
 
-  goStats() {
-    wx.switchTab({ url: '/pages/stats/stats' })
-  },
-
   goSettings() {
     wx.switchTab({ url: '/pages/profile/profile' })
   }

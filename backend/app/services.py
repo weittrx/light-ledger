@@ -227,6 +227,9 @@ def build_stats(
     ).fetchone()
     income_cents = int(totals["income_cents"])
     expense_cents = int(totals["expense_cents"])
+    settings = get_settings_row(db, user_id)
+    goal_target_cents = int(settings["monthly_saving_goal_cents"])
+    expense_limit_cents = int(settings["monthly_expense_limit_cents"])
 
     daily_rows = db.execute(
         """
@@ -299,6 +302,8 @@ def build_stats(
         "income_cents": income_cents,
         "expense_cents": expense_cents,
         "balance_cents": income_cents - expense_cents,
+        "monthly_saving_goal_cents": goal_target_cents,
+        "monthly_expense_limit_cents": expense_limit_cents,
         "daily_series": daily_series,
         "expense_categories": category_breakdown("expense", expense_cents),
         "income_categories": category_breakdown("income", income_cents),
